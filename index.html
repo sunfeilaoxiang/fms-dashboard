@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Feel My Skin — Q1 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0f0f14;--card:#181820;--card2:#1e1e28;--border:#252535;
+  --text:#e8e8f2;--muted:#8888aa;--sub:#b0b0cc;
+  --pink:#e85d9c;--pink2:rgba(232,93,156,.18);
+  --green:#4ade80;--green2:rgba(74,222,128,.18);
+  --red:#f87171;--red2:rgba(248,113,113,.18);
+  --blue:#60a5fa;--yellow:#fbbf24;--yellow2:rgba(251,191,36,.15);
+  --gaite:#f472b6;--clichy:#60a5fa;--online:#34d399;
+  --radius:12px;--radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+
+/* HEADER */
+.hdr{
+  background:linear-gradient(135deg,#181820,#22102a);
+  padding:16px 16px 12px;
+  padding-top:calc(16px + env(safe-area-inset-top));
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.hdr-inner{display:flex;justify-content:space-between;align-items:flex-start}
+.hdr h1{font-size:18px;font-weight:700;color:var(--pink);line-height:1.2}
+.hdr p{font-size:11px;color:var(--muted);margin-top:3px}
+.hdr-date{font-size:10px;color:var(--muted);text-align:right;line-height:1.6;flex-shrink:0;margin-left:12px}
+
+/* TAB BAR */
+.tabbar{
+  display:flex;overflow-x:auto;background:#12121a;
+  border-bottom:1px solid var(--border);
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding:0 4px;
+  position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:99;
+}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{
+  flex-shrink:0;padding:13px 16px;
+  background:none;border:none;border-bottom:2px solid transparent;
+  font-size:13px;font-weight:500;color:var(--muted);
+  cursor:pointer;white-space:nowrap;
+  font-family:inherit;transition:color .2s,border-color .2s;
+  -webkit-tap-highlight-color:transparent;
+  min-height:44px;
+}
+.tab.active{color:var(--pink);border-bottom-color:var(--pink);font-weight:600}
+
+/* CONTENT */
+.page{display:none;padding:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.page.active{display:block}
+
+/* KPI GRID — 2 col on mobile */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.kpi-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;line-height:1.3}
+.kpi-val{font-size:20px;font-weight:700;line-height:1;letter-spacing:-.5px}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;margin-top:5px;font-weight:600}
+.bg{background:rgba(74,222,128,.12);color:var(--green)}
+.br{background:rgba(248,113,113,.12);color:var(--red)}
+.bp{background:rgba(232,93,156,.12);color:var(--pink)}
+.bb{background:rgba(96,165,250,.12);color:var(--blue)}
+.by{background:rgba(251,191,36,.12);color:var(--yellow)}
+
+/* CHART CARDS */
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.chart-title{font-size:13px;font-weight:600;color:var(--text)}
+.chart-sub{font-size:11px;color:var(--muted);margin-top:2px;margin-bottom:14px}
+
+/* TABLE */
+.tbl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+.tbl-hdr{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.tbl-hdr h3{font-size:13px;font-weight:600}
+.tbl-hdr span{font-size:10px;color:var(--muted)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:340px}
+th{padding:8px 12px;text-align:right;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:500;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:9px 12px;text-align:right;font-size:12px;border-bottom:1px solid rgba(37,37,53,.7);white-space:nowrap}
+td:first-child{text-align:left;font-weight:500}
+tr:last-child td{border-bottom:none}
+tr.sub td{background:rgba(232,93,156,.04);font-weight:600;color:#f0a0c8}
+tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
+.ac{font-size:10px;color:var(--muted);font-weight:400;display:block}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;flex-shrink:0}
+
+/* CASH CARDS */
+.cash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cash-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.cash-bank{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.cash-amt{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.cash-pct{height:3px;background:var(--border);border-radius:2px;margin-top:8px}
+.cash-fill{height:100%;border-radius:2px}
+
+/* NOTE */
+.note{font-size:11px;color:var(--muted);padding:0 2px 12px;line-height:1.5}
+
+/* SECTION LABEL */
+.section-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-inner">
+    <div>
+      <h1>&#128132; Feel My Skin</h1>
+      <p>Q1 2026 &nbsp;&#183;&nbsp; Gaité &nbsp;&#183;&nbsp; Clichy &nbsp;&#183;&nbsp; Online</p>
+    </div>
+    <div class="hdr-date">Odoo 18<br>31/03/2026</div>
+  </div>
+</div>
+
+<div class="tabbar" id="tabbar">
+  <button class="tab active" onclick="showTab('ov',this)">Vue d&#8217;ensemble</button>
+  <button class="tab" onclick="showTab('ch',this)">Canaux</button>
+  <button class="tab" onclick="showTab('ex',this)">Charges</button>
+  <button class="tab" onclick="showTab('pl',this)">P&amp;L</button>
+  <button class="tab" onclick="showTab('ca',this)">Trésorerie</button>
+</div>
+
+<!-- PAGE 1: VUE D'ENSEMBLE -->
+<div class="page active" id="page-ov">
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-lbl">CA Total Q1</div><div class="kpi-val" style="color:var(--pink)">&#8364;287 594</div><div class="kpi-sub">Jan &#183; Fév &#183; Mars</div><span class="badge bb">3 mois</span></div>
+    <div class="kpi"><div class="kpi-lbl">Marge Brute Q1</div><div class="kpi-val" style="color:var(--green)">&#8364;147 903</div><div class="kpi-sub">51,4% du CA</div><span class="badge bg">GP%</span></div>
+    <div class="kpi"><div class="kpi-lbl">Charges Jan+Fév</div><div class="kpi-val" style="color:var(--yellow)">&#8364;105 997</div><div class="kpi-sub">OpEx 2 mois</div><span class="badge br">OpEx</span></div>
+    <div class="kpi"><div class="kpi-lbl">Trésorerie</div><div class="kpi-val" style="color:var(--blue)">&#8364;93 334</div><div class="kpi-sub">3 banques</div><span class="badge bb">Cash</span></div>
+    <div class="kpi"><div class="kpi-lbl">Résultat Janv.</div><div class="kpi-val" style="color:var(--green)">+&#8364;4 567</div><div class="kpi-sub">Marge nette 4,6%</div><span class="badge bg">Bénéf.</span></div>
+    <div class="kpi"><div class="kpi-lbl">Résultat Fév.</div><div class="kpi-val" style="color:var(--red)">&#8722;&#8364;5 850</div><div class="kpi-sub">Charges +23%</div><span class="badge br">Déficit</span></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">CA &amp; Marge Brute mensuel</div>
+    <div class="chart-sub">Barres = CA / Marge &#183; Ligne = GP%</div>
+    <canvas id="revChart" height="220"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Structure P&amp;L</div>
+    <div class="chart-sub">CA &#183; COGS &#183; Marge &#183; Charges</div>
+    <canvas id="plChart" height="200"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Résultat Net Jan &amp; Fév</div>
+    <div class="chart-sub">Bénéfice / Perte mensuel</div>
+    <canvas id="netChart" height="160"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Répartition CA Q1 par canal</div>
+    <div class="chart-sub">Canaux alloués Jan+Fév+Mars</div>
+    <canvas id="caPieChart" height="200"></canvas>
+  </div>
+</div>
+
+<!-- PAGE 2: CANAUX -->
+<div class="page" id="page-ch">
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-lbl"><span class="dot" style="background:var(--gaite)"></span>Gaité Q1</div><div class="kpi-val" style="color:var(--gaite)">&#8364;86 229</div><div class="kpi-sub">26k &#183; 33k &#183; 27k</div><span class="badge bp">Phare</span></div>
+    <div class="kpi"><div class="kpi-lbl"><span class="dot" style="background:var(--clichy)"></span>Clichy Q1</div><div class="kpi-val" style="color:var(--clichy)">&#8364;166 058</div><div class="kpi-sub">49k &#183; 62k &#183; 56k</div><span class="badge bb">Leader</span></div>
+    <div class="kpi"><div class="kpi-lbl"><span class="dot" style="background:var(--online)"></span>Online Q1</div><div class="kpi-val" style="color:var(--online)">&#8364;20 437</div><div class="kpi-sub">9,7k &#183; 8,5k &#183; 2,2k</div><span class="badge bg">Digital</span></div>
+    <div class="kpi"><div class="kpi-lbl">Top GP% (Online Mar)</div><div class="kpi-val" style="color:var(--green)">56,0%</div><div class="kpi-sub">Meilleur canal</div><span class="badge bg">Top</span></div>
+    <div class="kpi"><div class="kpi-lbl">Jan GP% &#8211; anomalie</div><div class="kpi-val" style="color:var(--yellow)">41&#8211;43%</div><div class="kpi-sub">Stock en masse jan.</div><span class="badge by">Expliqué</span></div>
+    <div class="kpi"><div class="kpi-lbl">Non alloué Jan</div><div class="kpi-val" style="color:var(--muted)">&#8364;14 872</div><div class="kpi-sub">Sans distrib. analytique</div><span class="badge br">À affecter</span></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">CA par canal &#8212; mensuel</div>
+    <div class="chart-sub">Gaité &#183; Clichy &#183; Online</div>
+    <canvas id="chanRevChart" height="220"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">GP% par canal &#8212; mensuel</div>
+    <div class="chart-sub">Marge brute % par point de vente</div>
+    <canvas id="chanGpChart" height="220"></canvas>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-hdr"><h3>Détail canal &amp; mois</h3><span>CA &#183; Marge &#183; GP%</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Canal</th><th>Mois</th><th>CA</th><th>Marge</th><th>GP%</th></tr>
+      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gaité</td><td>Janv.</td><td>26 347</td><td>10 904</td><td style="color:var(--yellow)">41,4%</td></tr>
+      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gaité</td><td>Fév.</td><td>32 629</td><td>16 674</td><td style="color:var(--green)">51,1%</td></tr>
+      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gaité</td><td>Mars</td><td>27 253</td><td>13 941</td><td style="color:var(--green)">51,2%</td></tr>
+      <tr class="sub"><td colspan="2"><strong>Gaité Q1</strong></td><td><strong>86 229</strong></td><td><strong>41 519</strong></td><td><strong>48,1%</strong></td></tr>
+      <tr><td><span class="dot" style="background:var(--clichy)"></span>Clichy</td><td>Janv.</td><td>48 691</td><td>21 022</td><td style="color:var(--yellow)">43,2%</td></tr>
+      <tr><td><span class="dot" style="background:var(--clichy)"></span>Clichy</td><td>Fév.</td><td>61 500</td><td>31 502</td><td style="color:var(--green)">51,2%</td></tr>
+      <tr><td><span class="dot" style="background:var(--clichy)"></span>Clichy</td><td>Mars</td><td>55 867</td><td>28 011</td><td style="color:var(--green)">50,1%</td></tr>
+      <tr class="sub"><td colspan="2"><strong>Clichy Q1</strong></td><td><strong>166 058</strong></td><td><strong>80 535</strong></td><td><strong>48,5%</strong></td></tr>
+      <tr><td><span class="dot" style="background:var(--online)"></span>Online</td><td>Janv.</td><td>9 725</td><td>5 287</td><td style="color:var(--green)">54,4%</td></tr>
+      <tr><td><span class="dot" style="background:var(--online)"></span>Online</td><td>Fév.</td><td>8 501</td><td>4 455</td><td style="color:var(--green)">52,4%</td></tr>
+      <tr><td><span class="dot" style="background:var(--online)"></span>Online</td><td>Mars</td><td>2 211</td><td>1 238</td><td style="color:var(--green)">56,0%</td></tr>
+      <tr class="sub"><td colspan="2"><strong>Online Q1</strong></td><td><strong>20 437</strong></td><td><strong>10 980</strong></td><td><strong>53,7%</strong></td></tr>
+      <tr class="tot"><td colspan="2"><strong>TOTAL</strong></td><td><strong>272 724</strong></td><td><strong>133 034</strong></td><td><strong>48,8%</strong></td></tr>
+    </table></div>
+  </div>
+  <p class="note">* Jan : &#8364;14 872 de CA sans distribution analytique. GP% janvier plus bas = stock en masse comptabilisé en janvier.</p>
+</div>
+
+<!-- PAGE 3: CHARGES -->
+<div class="page" id="page-ex">
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-lbl">Charges Janv.</div><div class="kpi-val" style="color:var(--yellow)">&#8364;47 517</div><div class="kpi-sub">91% de la marge</div><span class="badge bg">+4 567</span></div>
+    <div class="kpi"><div class="kpi-lbl">Charges Fév.</div><div class="kpi-val" style="color:var(--red)">&#8364;58 480</div><div class="kpi-sub">111% de la marge</div><span class="badge br">&#8722;5 850</span></div>
+    <div class="kpi"><div class="kpi-lbl">Masse Salariale Jan</div><div class="kpi-val">&#8364;21 210</div><div class="kpi-sub">44,7% des charges</div><span class="badge bp">641+645</span></div>
+    <div class="kpi"><div class="kpi-lbl">Loyers Jan (613)</div><div class="kpi-val">&#8364;7 889</div><div class="kpi-sub">Immobilier + matériel</div><span class="badge bb">613xxx</span></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Répartition charges &#8212; Janvier</div>
+    <div class="chart-sub">Par catégorie PCG (source Odoo)</div>
+    <canvas id="expDonutChart" height="240"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Charges Jan vs Fév</div>
+    <div class="chart-sub">Variation par catégorie</div>
+    <canvas id="expBarChart" height="240"></canvas>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-hdr"><h3>Détail par compte PCG</h3><span>Odoo 18</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Compte</th><th>Libellé</th><th>Janv.</th><th>Fév.</th><th>Var.</th></tr>
+      <tr><td><span class="ac">641100</span>Salaires</td><td>Salaires &amp; traitements</td><td>18 745</td><td>20 000</td><td style="color:var(--red)">+7%</td></tr>
+      <tr><td><span class="ac">645100</span>Ch. sociales</td><td>URSSAF &amp; mutuelle</td><td>2 465</td><td>4 000</td><td style="color:var(--red)">+62%</td></tr>
+      <tr class="sub"><td colspan="2"><strong>Masse salariale</strong></td><td><strong>21 210</strong></td><td><strong>24 000</strong></td><td style="color:var(--red)"><strong>+13%</strong></td></tr>
+      <tr><td><span class="ac">611000</span>Sous-trait.</td><td>Freelances &amp; prestataires</td><td>3 637</td><td>4 920</td><td style="color:var(--red)">+35%</td></tr>
+      <tr><td><span class="ac">613200</span>Loyers</td><td>Batimpec, Vadim Pico</td><td>7 525</td><td>7 525</td><td style="color:var(--green)">0%</td></tr>
+      <tr><td><span class="ac">613500</span>Loc. matériel</td><td>Prefiloc, Cyclop</td><td>364</td><td>489</td><td style="color:var(--red)">+34%</td></tr>
+      <tr><td><span class="ac">616100</span>Assurances</td><td>AXA, Malakoff, SwissLife</td><td>870</td><td>870</td><td style="color:var(--green)">0%</td></tr>
+      <tr><td><span class="ac">622600</span>Honoraires</td><td>JGF, photographe, bureau</td><td>1 915</td><td>4 177</td><td style="color:var(--red)">+118%</td></tr>
+      <tr><td><span class="ac">623xxx</span>Publicité</td><td>Publicité + salons expo</td><td>3 493</td><td>2 193</td><td style="color:var(--green)">&#8722;37%</td></tr>
+      <tr><td><span class="ac">625100</span>Déplac.</td><td>Voyages &amp; déplacements</td><td>2 200</td><td>223</td><td style="color:var(--green)">&#8722;90%</td></tr>
+      <tr><td><span class="ac">626000</span>Télécom</td><td>Orange, Bouygues</td><td>367</td><td>215</td><td style="color:var(--green)">&#8722;41%</td></tr>
+      <tr><td><span class="ac">606/624/628</span>Autres</td><td>Fournitures, UPS, digit.</td><td>5 936</td><td>13 868</td><td style="color:var(--red)">+134%</td></tr>
+      <tr class="tot"><td colspan="2"><strong>TOTAL OPEX</strong></td><td><strong>47 517</strong></td><td><strong>58 480</strong></td><td style="color:var(--red)"><strong>+23%</strong></td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- PAGE 4: P&L -->
+<div class="page" id="page-pl">
+  <div class="tbl-card">
+    <div class="tbl-hdr"><h3>Compte de Résultat</h3><span>Odoo 18 &#183; Jan&#8211;Mars 2026</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Compte</th><th>Libellé</th><th>Jan</th><th>Fév</th><th>Mar</th><th>Q1</th></tr>
+      <tr><td><span class="ac">707000</span>Ventes</td><td>Ventes marchandises</td><td>99 634</td><td>102 629</td><td>85 331</td><td>287 594</td></tr>
+      <tr class="sub"><td colspan="2"><strong>CA NET</strong></td><td><strong>99 634</strong></td><td><strong>102 629</strong></td><td><strong>85 331</strong></td><td><strong>287 594</strong></td></tr>
+      <tr><td><span class="ac">607200</span>COGS</td><td>Achats revendus</td><td style="color:var(--red)">(47 551)</td><td style="color:var(--red)">(49 999)</td><td style="color:var(--red)">(42 141)</td><td style="color:var(--red)">(139 691)</td></tr>
+      <tr class="sub"><td colspan="2"><strong>MARGE BRUTE</strong></td><td style="color:var(--green)"><strong>52 083</strong></td><td style="color:var(--green)"><strong>52 630</strong></td><td style="color:var(--green)"><strong>43 190</strong></td><td style="color:var(--green)"><strong>147 903</strong></td></tr>
+      <tr><td colspan="2" style="color:var(--muted);font-size:11px">&#160;&#160;GP%</td><td style="color:var(--green)">52,3%</td><td style="color:var(--green)">51,3%</td><td style="color:var(--green)">50,6%</td><td style="color:var(--green)">51,4%</td></tr>
+      <tr><td><span class="ac">641+645</span>Salaires</td><td>Masse salariale</td><td style="color:var(--red)">(21 210)</td><td style="color:var(--red)">(24 000)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(45 210)</td></tr>
+      <tr><td><span class="ac">611</span>S-traitance</td><td>Freelances</td><td style="color:var(--red)">(3 637)</td><td style="color:var(--red)">(4 920)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(8 557)</td></tr>
+      <tr><td><span class="ac">613xxx</span>Loyers</td><td>Immobilier + matériel</td><td style="color:var(--red)">(7 889)</td><td style="color:var(--red)">(8 014)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(15 903)</td></tr>
+      <tr><td><span class="ac">616</span>Assurances</td><td>AXA, Malakoff</td><td style="color:var(--red)">(870)</td><td style="color:var(--red)">(870)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(1 740)</td></tr>
+      <tr><td><span class="ac">622/623/625</span>Mktg</td><td>Honoraires, pub, déplac.</td><td style="color:var(--red)">(7 608)</td><td style="color:var(--red)">(6 593)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(14 201)</td></tr>
+      <tr><td><span class="ac">626</span>Télécoms</td><td>Orange, Bouygues</td><td style="color:var(--red)">(367)</td><td style="color:var(--red)">(215)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(582)</td></tr>
+      <tr><td><span class="ac">606/624/628</span>Autres</td><td>Fournitures, UPS, digit.</td><td style="color:var(--red)">(5 936)</td><td style="color:var(--red)">(13 868)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(19 804)</td></tr>
+      <tr class="sub"><td colspan="2"><strong>TOTAL OPEX</strong></td><td style="color:var(--red)"><strong>(47 517)</strong></td><td style="color:var(--red)"><strong>(58 480)</strong></td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)"><strong>(105 997)</strong></td></tr>
+      <tr class="tot"><td colspan="2"><strong>RÉSULTAT NET</strong></td><td style="color:var(--green)"><strong>+4 567</strong></td><td style="color:var(--red)"><strong>&#8722;5 850</strong></td><td style="color:var(--muted)">en cours</td><td style="color:var(--yellow)"><strong>+41 906*</strong></td></tr>
+    </table></div>
+  </div>
+  <p class="note">* Q1 = marge brute &#8364;147 903 &#8722; charges Jan+Fév &#8364;105 997. Mars non encore clôturé.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Cascade P&amp;L &#8212; Janvier</div>
+    <div class="chart-sub">CA &#8594; Marge &#8594; Résultat</div>
+    <canvas id="wfJan" height="200"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Cascade P&amp;L &#8212; Février</div>
+    <div class="chart-sub">CA &#8594; Marge &#8594; Résultat</div>
+    <canvas id="wfFev" height="200"></canvas>
+  </div>
+</div>
+
+<!-- PAGE 5: TRÉSORERIE -->
+<div class="page" id="page-ca">
+  <div class="cash-grid">
+    <div class="cash-card" style="border-color:rgba(232,93,156,.4);grid-column:1/-1">
+      <div class="cash-bank">&#128202; Total Consolidé</div>
+      <div class="cash-amt" style="color:var(--yellow)">&#8364;93 333,74</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">~1,7 mois de charges &#183; 3 comptes</div>
+      <div class="cash-pct"><div class="cash-fill" style="width:100%;background:var(--yellow)"></div></div>
+    </div>
+    <div class="cash-card" style="border-color:rgba(232,93,156,.3)">
+      <div class="cash-bank">&#127970; SocGen 512004</div>
+      <div class="cash-amt">&#8364;27 474</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:3px">29,4% &#183; Opérationnel</div>
+      <div class="cash-pct"><div class="cash-fill" style="width:29.4%;background:var(--pink)"></div></div>
+    </div>
+    <div class="cash-card" style="border-color:rgba(96,165,250,.3)">
+      <div class="cash-bank">&#128206; La Poste 512005</div>
+      <div class="cash-amt">&#8364;13 560</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:3px">14,5% &#183; Secondaire</div>
+      <div class="cash-pct"><div class="cash-fill" style="width:14.5%;background:var(--blue)"></div></div>
+    </div>
+    <div class="cash-card" style="border-color:rgba(52,211,153,.3);grid-column:1/-1">
+      <div class="cash-bank">&#128187; PayPal 512007</div>
+      <div class="cash-amt" style="color:var(--blue)">&#8364;52 299,84</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:3px">56,0% &#183; Shopify e-commerce</div>
+      <div class="cash-pct"><div class="cash-fill" style="width:56%;background:var(--online)"></div></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Trésorerie par banque</div>
+    <div class="chart-sub">Soldes au 31/03/2026</div>
+    <canvas id="cashDonut" height="220"></canvas>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-hdr"><h3>Comptes 512xxx</h3><span>Odoo 18</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Compte</th><th>Banque</th><th>Solde</th><th>%</th></tr>
+      <tr><td><span class="ac">512004</span>SocGen</td><td>Société Générale</td><td>27 473,88</td><td>29,4%</td></tr>
+      <tr><td><span class="ac">512005</span>La Poste</td><td>La Poste</td><td>13 560,02</td><td>14,5%</td></tr>
+      <tr><td><span class="ac">512007</span>PayPal</td><td>PayPal</td><td>52 299,84</td><td>56,0%</td></tr>
+      <tr class="tot"><td colspan="2"><strong>TOTAL</strong></td><td><strong>93 333,74</strong></td><td><strong>100%</strong></td></tr>
+    </table></div>
+  </div>
+</div>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('page-' + id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+var M = ['Janv.', 'Fév.', 'Mars'];
+var c = {
+  pk:'#e85d9c', pk2:'rgba(232,93,156,.2)',
+  gn:'#4ade80', gn2:'rgba(74,222,128,.2)',
+  rd:'#f87171', rd2:'rgba(248,113,113,.2)',
+  bl:'#60a5fa', yl:'#fbbf24', yl2:'rgba(251,191,36,.18)',
+  ga:'#f472b6', ga2:'rgba(244,114,182,.2)',
+  cl2:'rgba(96,165,250,.2)', on:'#34d399', on2:'rgba(52,211,153,.2)'
+};
+
+Chart.defaults.color = '#8888aa';
+Chart.defaults.borderColor = 'rgba(37,37,53,.9)';
+Chart.defaults.font.family = "-apple-system,'Segoe UI',system-ui,sans-serif";
+Chart.defaults.font.size = 11;
+
+var tt = {backgroundColor:'#1e1e28',borderColor:'#252535',borderWidth:1,titleColor:'#e8e8f2',bodyColor:'#b0b0cc',padding:10,displayColors:true,boxWidth:8};
+var sx = {grid:{color:'rgba(40,40,60,.7)'}};
+var sy = {grid:{color:'rgba(40,40,60,.7)'},ticks:{callback:function(v){var a=Math.abs(v);return(v<0?'-':'')+(a>=1000?Math.round(a/100)/10+'k':a)+'€'}}};
+
+function fmtE(v){return'€'+new Intl.NumberFormat('fr-FR').format(Math.abs(v))}
+
+// Chart 1: Revenue + GP%
+new Chart(document.getElementById('revChart'), {
+  type: 'bar',
+  data: {labels: M, datasets: [
+    {label:'CA', data:[99634,102629,85331], backgroundColor:c.pk2, borderColor:c.pk, borderWidth:1.5, borderRadius:4, order:2},
+    {label:'Marge Brute', data:[52083,52630,43190], backgroundColor:c.gn2, borderColor:c.gn, borderWidth:1.5, borderRadius:4, order:3},
+    {type:'line', label:'GP%', data:[52.3,51.3,50.6], borderColor:c.yl, pointBackgroundColor:c.yl, borderWidth:2.5, pointRadius:5, yAxisID:'pct', tension:0.3, order:1}
+  ]},
+  options: {responsive:true, plugins:{legend:{labels:{boxWidth:9,padding:10}}, tooltip:{...tt, callbacks:{label:function(ctx){return ctx.dataset.yAxisID==='pct'?' GP%: '+ctx.parsed.y+'%':' '+ctx.dataset.label+': '+fmtE(ctx.parsed.y)}}}},
+    scales:{x:sx, y:sy, pct:{position:'right',grid:{display:false},min:48,max:56,ticks:{callback:function(v){return v+'%'}}}}}
+});
+</script>
+<script>
+// Chart 2: P&L Structure
+new Chart(document.getElementById('plChart'), {
+  type: 'bar',
+  data: {labels: M, datasets: [
+    {label:'CA', data:[99634,102629,85331], backgroundColor:c.pk2, borderColor:c.pk, borderWidth:1.5, borderRadius:3},
+    {label:'COGS', data:[47551,49999,42141], backgroundColor:c.rd2, borderColor:c.rd, borderWidth:1.5, borderRadius:3},
+    {label:'Marge', data:[52083,52630,43190], backgroundColor:c.gn2, borderColor:c.gn, borderWidth:1.5, borderRadius:3},
+    {label:'OpEx', data:[47517,58480,null], backgroundColor:c.yl2, borderColor:c.yl, borderWidth:1.5, borderRadius:3}
+  ]},
+  options: {responsive:true, plugins:{legend:{labels:{boxWidth:9,padding:8}}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.dataset.label+': '+fmtE(ctx.parsed.y)}}}}, scales:{x:sx, y:sy}}
+});
+
+// Chart 3: Net result
+new Chart(document.getElementById('netChart'), {
+  type: 'bar',
+  data: {labels:['Janv.','Fév.'], datasets:[{label:'Résultat', data:[4567,-5850], backgroundColor:['rgba(74,222,128,.25)','rgba(248,113,113,.25)'], borderColor:[c.gn,c.rd], borderWidth:1.5, borderRadius:6}]},
+  options: {responsive:true, plugins:{legend:{display:false}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+fmtE(ctx.parsed.y)}}}}, scales:{x:sx, y:sy}}
+});
+
+// Chart 4: CA donut by channel
+new Chart(document.getElementById('caPieChart'), {
+  type: 'doughnut',
+  data: {labels:['Gaïté','Clichy','Online','Non alloué'], datasets:[{data:[86229,166058,20437,14872], backgroundColor:['rgba(244,114,182,.7)','rgba(96,165,250,.7)','rgba(52,211,153,.7)','rgba(100,100,130,.5)'], borderColor:['#f472b6','#60a5fa','#34d399','#787890'], borderWidth:1.5}]},
+  options: {responsive:true, plugins:{legend:{position:'bottom',labels:{boxWidth:9,padding:8}}, tooltip:{...tt, callbacks:{label:function(ctx){var t=86229+166058+20437+14872;return' '+ctx.label+': '+fmtE(ctx.parsed)+' ('+(ctx.parsed/t*100).toFixed(1)+'%)'}}}}}
+});
+
+// Chart 5: Channel revenue grouped
+new Chart(document.getElementById('chanRevChart'), {
+  type: 'bar',
+  data: {labels: M, datasets: [
+    {label:'Gaïté', data:[26347,32629,27253], backgroundColor:c.ga2, borderColor:c.ga, borderWidth:1.5, borderRadius:3},
+    {label:'Clichy', data:[48691,61500,55867], backgroundColor:c.cl2, borderColor:c.cl, borderWidth:1.5, borderRadius:3},
+    {label:'Online', data:[9725,8501,2211], backgroundColor:c.on2, borderColor:c.on, borderWidth:1.5, borderRadius:3}
+  ]},
+  options: {responsive:true, plugins:{legend:{labels:{boxWidth:9,padding:8}}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.dataset.label+': '+fmtE(ctx.parsed.y)}}}}, scales:{x:sx, y:sy}}
+});
+
+// Chart 6: Channel GP%
+new Chart(document.getElementById('chanGpChart'), {
+  type: 'bar',
+  data: {labels: M, datasets: [
+    {label:'Gaïté GP%', data:[41.4,51.1,51.2], backgroundColor:c.ga2, borderColor:c.ga, borderWidth:1.5, borderRadius:3},
+    {label:'Clichy GP%', data:[43.2,51.2,50.1], backgroundColor:c.cl2, borderColor:'#60a5fa', borderWidth:1.5, borderRadius:3},
+    {label:'Online GP%', data:[54.4,52.4,56.0], backgroundColor:c.on2, borderColor:c.on, borderWidth:1.5, borderRadius:3}
+  ]},
+  options: {responsive:true, plugins:{legend:{labels:{boxWidth:9,padding:8}}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+'%'}}}}, scales:{x:sx, y:{grid:sx.grid, min:35,max:62,ticks:{callback:function(v){return v+'%'}}}}}
+});
+
+// Chart 7: Expense donut
+new Chart(document.getElementById('expDonutChart'), {
+  type: 'doughnut',
+  data: {labels:['641 Salaires','645 Ch.soc.','611 Sous-trait.','613 Loyers','616 Assur.','622-625 Mktg','626 Télécom','Autres'],
+    datasets:[{data:[18745,2465,3637,7889,870,7608,367,5936], backgroundColor:['rgba(244,114,182,.7)','rgba(248,113,113,.6)','rgba(251,191,36,.6)','rgba(96,165,250,.6)','rgba(52,211,153,.5)','rgba(232,93,156,.5)','rgba(167,139,250,.5)','rgba(100,100,140,.5)'], borderWidth:1.5}]},
+  options: {responsive:true, plugins:{legend:{position:'bottom',labels:{boxWidth:8,padding:7,font:{size:10}}}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.label+': '+fmtE(ctx.parsed)+' ('+(ctx.parsed/47517*100).toFixed(1)+'%)'}}}}}
+});
+
+// Chart 8: Expense bar
+new Chart(document.getElementById('expBarChart'), {
+  type: 'bar',
+  data: {labels:['Salaires','Ch.soc.','S-trait.','Loyers','Assur.','Mktg','Télécom','Autres'],
+    datasets:[
+      {label:'Janvier', data:[18745,2465,3637,7889,870,7608,367,5936], backgroundColor:c.pk2, borderColor:c.pk, borderWidth:1.5, borderRadius:3},
+      {label:'Février', data:[20000,4000,4920,8014,870,6593,215,13868], backgroundColor:'rgba(96,165,250,.2)', borderColor:c.bl, borderWidth:1.5, borderRadius:3}
+    ]},
+  options: {responsive:true, plugins:{legend:{labels:{boxWidth:9,padding:8}}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.dataset.label+': '+fmtE(ctx.parsed.y)}}}}, scales:{x:sx, y:sy}}
+});
+
+// Chart 9: P&L waterfall Jan
+new Chart(document.getElementById('wfJan'), {
+  type: 'bar',
+  data: {labels:['CA','COGS','Marge','Charges','Résultat'],
+    datasets:[{label:'Janvier', data:[99634,-47551,52083,-47517,4567], backgroundColor:['rgba(232,93,156,.3)','rgba(248,113,113,.3)','rgba(74,222,128,.3)','rgba(251,191,36,.25)','rgba(74,222,128,.45)'], borderColor:[c.pk,c.rd,c.gn,c.yl,c.gn], borderWidth:1.5, borderRadius:5}]},
+  options: {responsive:true, plugins:{legend:{display:false}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.label+': '+fmtE(ctx.parsed.y)}}}}, scales:{x:sx, y:sy}}
+});
+
+// Chart 10: P&L waterfall Feb
+new Chart(document.getElementById('wfFev'), {
+  type: 'bar',
+  data: {labels:['CA','COGS','Marge','Charges','Résultat'],
+    datasets:[{label:'Février', data:[102629,-49999,52630,-58480,-5850], backgroundColor:['rgba(232,93,156,.3)','rgba(248,113,113,.3)','rgba(74,222,128,.3)','rgba(251,191,36,.25)','rgba(248,113,113,.45)'], borderColor:[c.pk,c.rd,c.gn,c.yl,c.rd], borderWidth:1.5, borderRadius:5}]},
+  options: {responsive:true, plugins:{legend:{display:false}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.label+': '+fmtE(ctx.parsed.y)}}}}, scales:{x:sx, y:sy}}
+});
+
+// Chart 11: Cash donut
+new Chart(document.getElementById('cashDonut'), {
+  type: 'doughnut',
+  data: {labels:['SocGen 29,4%','La Poste 14,5%','PayPal 56,0%'],
+    datasets:[{data:[27473.88,13560.02,52299.84], backgroundColor:['rgba(232,93,156,.7)','rgba(96,165,250,.7)','rgba(52,211,153,.7)'], borderColor:[c.pk,'#60a5fa',c.on], borderWidth:1.5}]},
+  options: {responsive:true, plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:10}}, tooltip:{...tt, callbacks:{label:function(ctx){return' '+ctx.label.split(' ')[0]+': '+fmtE(ctx.parsed)}}}}}
+});
+</script>
+</body>
+</html>
