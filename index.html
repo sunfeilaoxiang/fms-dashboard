@@ -114,7 +114,7 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
   <div class="hdr-inner">
     <div>
       <h1>&#128132; Feel My Skin</h1>
-      <p>Q1 2026 &nbsp;&#183;&nbsp; Gaité &nbsp;&#183;&nbsp; Clichy &nbsp;&#183;&nbsp; Online</p>
+      <p>Q1 2026 &nbsp;&#183;&nbsp; Gait&#233; &nbsp;&#183;&nbsp; Clichy &nbsp;&#183;&nbsp; Online</p>
     </div>
     <div class="hdr-date">Odoo 18<br>31/03/2026</div>
   </div>
@@ -125,18 +125,18 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
   <button class="tab" onclick="showTab('ch',this)">Canaux</button>
   <button class="tab" onclick="showTab('ex',this)">Charges</button>
   <button class="tab" onclick="showTab('pl',this)">P&amp;L</button>
-  <button class="tab" onclick="showTab('ca',this)">Trésorerie</button>
+  <button class="tab" onclick="showTab('ca',this)">Tr&#233;sorerie</button>
 </div>
 
 <!-- PAGE 1: VUE D'ENSEMBLE -->
 <div class="page active" id="page-ov">
   <div class="kpis">
-    <div class="kpi"><div class="kpi-lbl">CA Total Q1</div><div class="kpi-val" style="color:var(--pink)">&#8364;287 594</div><div class="kpi-sub">Jan &#183; Fév &#183; Mars</div><span class="badge bb">3 mois</span></div>
+    <div class="kpi"><div class="kpi-lbl">CA Total Q1</div><div class="kpi-val" style="color:var(--pink)">&#8364;287 594</div><div class="kpi-sub">Jan &#183; F&#233;v &#183; Mars</div><span class="badge bb">3 mois</span></div>
     <div class="kpi"><div class="kpi-lbl">Marge Brute Q1</div><div class="kpi-val" style="color:var(--green)">&#8364;147 903</div><div class="kpi-sub">51,4% du CA</div><span class="badge bg">GP%</span></div>
-    <div class="kpi"><div class="kpi-lbl">Charges Jan+Fév</div><div class="kpi-val" style="color:var(--yellow)">&#8364;105 997</div><div class="kpi-sub">OpEx 2 mois</div><span class="badge br">OpEx</span></div>
-    <div class="kpi"><div class="kpi-lbl">Trésorerie</div><div class="kpi-val" style="color:var(--blue)">&#8364;93 334</div><div class="kpi-sub">3 banques</div><span class="badge bb">Cash</span></div>
-    <div class="kpi"><div class="kpi-lbl">Résultat Janv.</div><div class="kpi-val" style="color:var(--green)">+&#8364;4 567</div><div class="kpi-sub">Marge nette 4,6%</div><span class="badge bg">Bénéf.</span></div>
-    <div class="kpi"><div class="kpi-lbl">Résultat Fév.</div><div class="kpi-val" style="color:var(--red)">&#8722;&#8364;5 850</div><div class="kpi-sub">Charges +23%</div><span class="badge br">Déficit</span></div>
+    <div class="kpi"><div class="kpi-lbl">Charges Jan+F&#233;v</div><div class="kpi-val" style="color:var(--yellow)">&#8364;105 997</div><div class="kpi-sub">OpEx 2 mois</div><span class="badge br">OpEx</span></div>
+    <div class="kpi"><div class="kpi-lbl">Tr&#233;sorerie</div><div class="kpi-val" style="color:var(--blue)">&#8364;93 334</div><div class="kpi-sub">3 banques</div><span class="badge bb">Cash</span></div>
+    <div class="kpi"><div class="kpi-lbl">R&#233;sultat Janv.</div><div class="kpi-val" style="color:var(--green)">+&#8364;4 567</div><div class="kpi-sub">Marge nette 4,6%</div><span class="badge bg">B&#233;n&#233;f.</span></div>
+    <div class="kpi"><div class="kpi-lbl">R&#233;sultat F&#233;v.</div><div class="kpi-val" style="color:var(--red)">&#8722;&#8364;5 850</div><div class="kpi-sub">Charges +23%</div><span class="badge br">D&#233;ficit</span></div>
   </div>
 
   <div class="chart-card">
@@ -152,14 +152,14 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
   </div>
 
   <div class="chart-card">
-    <div class="chart-title">Résultat Net Jan &amp; Fév</div>
-    <div class="chart-sub">Bénéfice / Perte mensuel</div>
+    <div class="chart-title">R&#233;sultat Net Jan &amp; F&#233;v</div>
+    <div class="chart-sub">B&#233;n&#233;fice / Perte mensuel</div>
     <canvas id="netChart" height="160"></canvas>
   </div>
 
   <div class="chart-card">
-    <div class="chart-title">Répartition CA Q1 par canal</div>
-    <div class="chart-sub">Canaux alloués Jan+Fév+Mars</div>
+    <div class="chart-title">R&#233;partition CA Q1 par canal</div>
+    <div class="chart-sub">Canaux allou&#233;s Jan+F&#233;v+Mars</div>
     <canvas id="caPieChart" height="200"></canvas>
   </div>
 </div>
@@ -167,17 +167,17 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
 <!-- PAGE 2: CANAUX -->
 <div class="page" id="page-ch">
   <div class="kpis">
-    <div class="kpi"><div class="kpi-lbl"><span class="dot" style="background:var(--gaite)"></span>Gaité Q1</div><div class="kpi-val" style="color:var(--gaite)">&#8364;86 229</div><div class="kpi-sub">26k &#183; 33k &#183; 27k</div><span class="badge bp">Phare</span></div>
+    <div class="kpi"><div class="kpi-lbl"><span class="dot" style="background:var(--gaite)"></span>Gait&#233; Q1</div><div class="kpi-val" style="color:var(--gaite)">&#8364;86 229</div><div class="kpi-sub">26k &#183; 33k &#183; 27k</div><span class="badge bp">Phare</span></div>
     <div class="kpi"><div class="kpi-lbl"><span class="dot" style="background:var(--clichy)"></span>Clichy Q1</div><div class="kpi-val" style="color:var(--clichy)">&#8364;166 058</div><div class="kpi-sub">49k &#183; 62k &#183; 56k</div><span class="badge bb">Leader</span></div>
     <div class="kpi"><div class="kpi-lbl"><span class="dot" style="background:var(--online)"></span>Online Q1</div><div class="kpi-val" style="color:var(--online)">&#8364;20 437</div><div class="kpi-sub">9,7k &#183; 8,5k &#183; 2,2k</div><span class="badge bg">Digital</span></div>
     <div class="kpi"><div class="kpi-lbl">Top GP% (Online Mar)</div><div class="kpi-val" style="color:var(--green)">56,0%</div><div class="kpi-sub">Meilleur canal</div><span class="badge bg">Top</span></div>
-    <div class="kpi"><div class="kpi-lbl">Jan GP% &#8211; anomalie</div><div class="kpi-val" style="color:var(--yellow)">41&#8211;43%</div><div class="kpi-sub">Stock en masse jan.</div><span class="badge by">Expliqué</span></div>
-    <div class="kpi"><div class="kpi-lbl">Non alloué Jan</div><div class="kpi-val" style="color:var(--muted)">&#8364;14 872</div><div class="kpi-sub">Sans distrib. analytique</div><span class="badge br">À affecter</span></div>
+    <div class="kpi"><div class="kpi-lbl">Jan GP% &#8211; anomalie</div><div class="kpi-val" style="color:var(--yellow)">41&#8211;43%</div><div class="kpi-sub">Stock en masse jan.</div><span class="badge by">Expliqu&#233;</span></div>
+    <div class="kpi"><div class="kpi-lbl">Non allou&#233; Jan</div><div class="kpi-val" style="color:var(--muted)">&#8364;14 872</div><div class="kpi-sub">Sans distrib. analytique</div><span class="badge br">&#192; affecter</span></div>
   </div>
 
   <div class="chart-card">
     <div class="chart-title">CA par canal &#8212; mensuel</div>
-    <div class="chart-sub">Gaité &#183; Clichy &#183; Online</div>
+    <div class="chart-sub">Gait&#233; &#183; Clichy &#183; Online</div>
     <canvas id="chanRevChart" height="220"></canvas>
   </div>
 
@@ -188,63 +188,63 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
   </div>
 
   <div class="tbl-card">
-    <div class="tbl-hdr"><h3>Détail canal &amp; mois</h3><span>CA &#183; Marge &#183; GP%</span></div>
+    <div class="tbl-hdr"><h3>D&#233;tail canal &amp; mois</h3><span>CA &#183; Marge &#183; GP%</span></div>
     <div class="tbl-wrap"><table>
       <tr><th>Canal</th><th>Mois</th><th>CA</th><th>Marge</th><th>GP%</th></tr>
-      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gaité</td><td>Janv.</td><td>26 347</td><td>10 904</td><td style="color:var(--yellow)">41,4%</td></tr>
-      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gaité</td><td>Fév.</td><td>32 629</td><td>16 674</td><td style="color:var(--green)">51,1%</td></tr>
-      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gaité</td><td>Mars</td><td>27 253</td><td>13 941</td><td style="color:var(--green)">51,2%</td></tr>
-      <tr class="sub"><td colspan="2"><strong>Gaité Q1</strong></td><td><strong>86 229</strong></td><td><strong>41 519</strong></td><td><strong>48,1%</strong></td></tr>
+      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gait&#233;</td><td>Janv.</td><td>26 347</td><td>10 904</td><td style="color:var(--yellow)">41,4%</td></tr>
+      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gait&#233;</td><td>F&#233;v.</td><td>32 629</td><td>16 674</td><td style="color:var(--green)">51,1%</td></tr>
+      <tr><td><span class="dot" style="background:var(--gaite)"></span>Gait&#233;</td><td>Mars</td><td>27 253</td><td>13 941</td><td style="color:var(--green)">51,2%</td></tr>
+      <tr class="sub"><td colspan="2"><strong>Gait&#233; Q1</strong></td><td><strong>86 229</strong></td><td><strong>41 519</strong></td><td><strong>48,1%</strong></td></tr>
       <tr><td><span class="dot" style="background:var(--clichy)"></span>Clichy</td><td>Janv.</td><td>48 691</td><td>21 022</td><td style="color:var(--yellow)">43,2%</td></tr>
-      <tr><td><span class="dot" style="background:var(--clichy)"></span>Clichy</td><td>Fév.</td><td>61 500</td><td>31 502</td><td style="color:var(--green)">51,2%</td></tr>
+      <tr><td><span class="dot" style="background:var(--clichy)"></span>Clichy</td><td>F&#233;v.</td><td>61 500</td><td>31 502</td><td style="color:var(--green)">51,2%</td></tr>
       <tr><td><span class="dot" style="background:var(--clichy)"></span>Clichy</td><td>Mars</td><td>55 867</td><td>28 011</td><td style="color:var(--green)">50,1%</td></tr>
       <tr class="sub"><td colspan="2"><strong>Clichy Q1</strong></td><td><strong>166 058</strong></td><td><strong>80 535</strong></td><td><strong>48,5%</strong></td></tr>
       <tr><td><span class="dot" style="background:var(--online)"></span>Online</td><td>Janv.</td><td>9 725</td><td>5 287</td><td style="color:var(--green)">54,4%</td></tr>
-      <tr><td><span class="dot" style="background:var(--online)"></span>Online</td><td>Fév.</td><td>8 501</td><td>4 455</td><td style="color:var(--green)">52,4%</td></tr>
+      <tr><td><span class="dot" style="background:var(--online)"></span>Online</td><td>F&#233;v.</td><td>8 501</td><td>4 455</td><td style="color:var(--green)">52,4%</td></tr>
       <tr><td><span class="dot" style="background:var(--online)"></span>Online</td><td>Mars</td><td>2 211</td><td>1 238</td><td style="color:var(--green)">56,0%</td></tr>
       <tr class="sub"><td colspan="2"><strong>Online Q1</strong></td><td><strong>20 437</strong></td><td><strong>10 980</strong></td><td><strong>53,7%</strong></td></tr>
       <tr class="tot"><td colspan="2"><strong>TOTAL</strong></td><td><strong>272 724</strong></td><td><strong>133 034</strong></td><td><strong>48,8%</strong></td></tr>
     </table></div>
   </div>
-  <p class="note">* Jan : &#8364;14 872 de CA sans distribution analytique. GP% janvier plus bas = stock en masse comptabilisé en janvier.</p>
+  <p class="note">* Jan&#160;: &#8364;14&#160;872 de CA sans distribution analytique. GP% janvier plus bas = stock en masse comptabilis&#233; en janvier.</p>
 </div>
 
 <!-- PAGE 3: CHARGES -->
 <div class="page" id="page-ex">
   <div class="kpis">
     <div class="kpi"><div class="kpi-lbl">Charges Janv.</div><div class="kpi-val" style="color:var(--yellow)">&#8364;47 517</div><div class="kpi-sub">91% de la marge</div><span class="badge bg">+4 567</span></div>
-    <div class="kpi"><div class="kpi-lbl">Charges Fév.</div><div class="kpi-val" style="color:var(--red)">&#8364;58 480</div><div class="kpi-sub">111% de la marge</div><span class="badge br">&#8722;5 850</span></div>
+    <div class="kpi"><div class="kpi-lbl">Charges F&#233;v.</div><div class="kpi-val" style="color:var(--red)">&#8364;58 480</div><div class="kpi-sub">111% de la marge</div><span class="badge br">&#8722;5 850</span></div>
     <div class="kpi"><div class="kpi-lbl">Masse Salariale Jan</div><div class="kpi-val">&#8364;21 210</div><div class="kpi-sub">44,7% des charges</div><span class="badge bp">641+645</span></div>
-    <div class="kpi"><div class="kpi-lbl">Loyers Jan (613)</div><div class="kpi-val">&#8364;7 889</div><div class="kpi-sub">Immobilier + matériel</div><span class="badge bb">613xxx</span></div>
+    <div class="kpi"><div class="kpi-lbl">Loyers Jan (613)</div><div class="kpi-val">&#8364;7 889</div><div class="kpi-sub">Immobilier + mat&#233;riel</div><span class="badge bb">613xxx</span></div>
   </div>
 
   <div class="chart-card">
-    <div class="chart-title">Répartition charges &#8212; Janvier</div>
-    <div class="chart-sub">Par catégorie PCG (source Odoo)</div>
+    <div class="chart-title">R&#233;partition charges &#8212; Janvier</div>
+    <div class="chart-sub">Par cat&#233;gorie PCG (source Odoo)</div>
     <canvas id="expDonutChart" height="240"></canvas>
   </div>
 
   <div class="chart-card">
-    <div class="chart-title">Charges Jan vs Fév</div>
-    <div class="chart-sub">Variation par catégorie</div>
+    <div class="chart-title">Charges Jan vs F&#233;v</div>
+    <div class="chart-sub">Variation par cat&#233;gorie</div>
     <canvas id="expBarChart" height="240"></canvas>
   </div>
 
   <div class="tbl-card">
-    <div class="tbl-hdr"><h3>Détail par compte PCG</h3><span>Odoo 18</span></div>
+    <div class="tbl-hdr"><h3>D&#233;tail par compte PCG</h3><span>Odoo 18</span></div>
     <div class="tbl-wrap"><table>
-      <tr><th>Compte</th><th>Libellé</th><th>Janv.</th><th>Fév.</th><th>Var.</th></tr>
+      <tr><th>Compte</th><th>Libell&#233;</th><th>Janv.</th><th>F&#233;v.</th><th>Var.</th></tr>
       <tr><td><span class="ac">641100</span>Salaires</td><td>Salaires &amp; traitements</td><td>18 745</td><td>20 000</td><td style="color:var(--red)">+7%</td></tr>
       <tr><td><span class="ac">645100</span>Ch. sociales</td><td>URSSAF &amp; mutuelle</td><td>2 465</td><td>4 000</td><td style="color:var(--red)">+62%</td></tr>
       <tr class="sub"><td colspan="2"><strong>Masse salariale</strong></td><td><strong>21 210</strong></td><td><strong>24 000</strong></td><td style="color:var(--red)"><strong>+13%</strong></td></tr>
       <tr><td><span class="ac">611000</span>Sous-trait.</td><td>Freelances &amp; prestataires</td><td>3 637</td><td>4 920</td><td style="color:var(--red)">+35%</td></tr>
       <tr><td><span class="ac">613200</span>Loyers</td><td>Batimpec, Vadim Pico</td><td>7 525</td><td>7 525</td><td style="color:var(--green)">0%</td></tr>
-      <tr><td><span class="ac">613500</span>Loc. matériel</td><td>Prefiloc, Cyclop</td><td>364</td><td>489</td><td style="color:var(--red)">+34%</td></tr>
+      <tr><td><span class="ac">613500</span>Loc. mat&#233;riel</td><td>Prefiloc, Cyclop</td><td>364</td><td>489</td><td style="color:var(--red)">+34%</td></tr>
       <tr><td><span class="ac">616100</span>Assurances</td><td>AXA, Malakoff, SwissLife</td><td>870</td><td>870</td><td style="color:var(--green)">0%</td></tr>
       <tr><td><span class="ac">622600</span>Honoraires</td><td>JGF, photographe, bureau</td><td>1 915</td><td>4 177</td><td style="color:var(--red)">+118%</td></tr>
-      <tr><td><span class="ac">623xxx</span>Publicité</td><td>Publicité + salons expo</td><td>3 493</td><td>2 193</td><td style="color:var(--green)">&#8722;37%</td></tr>
-      <tr><td><span class="ac">625100</span>Déplac.</td><td>Voyages &amp; déplacements</td><td>2 200</td><td>223</td><td style="color:var(--green)">&#8722;90%</td></tr>
-      <tr><td><span class="ac">626000</span>Télécom</td><td>Orange, Bouygues</td><td>367</td><td>215</td><td style="color:var(--green)">&#8722;41%</td></tr>
+      <tr><td><span class="ac">623xxx</span>Publicit&#233;</td><td>Publicit&#233; + salons expo</td><td>3 493</td><td>2 193</td><td style="color:var(--green)">&#8722;37%</td></tr>
+      <tr><td><span class="ac">625100</span>D&#233;plac.</td><td>Voyages &amp; d&#233;placements</td><td>2 200</td><td>223</td><td style="color:var(--green)">&#8722;90%</td></tr>
+      <tr><td><span class="ac">626000</span>T&#233;l&#233;coms</td><td>Orange, Bouygues</td><td>367</td><td>215</td><td style="color:var(--green)">&#8722;41%</td></tr>
       <tr><td><span class="ac">606/624/628</span>Autres</td><td>Fournitures, UPS, digit.</td><td>5 936</td><td>13 868</td><td style="color:var(--red)">+134%</td></tr>
       <tr class="tot"><td colspan="2"><strong>TOTAL OPEX</strong></td><td><strong>47 517</strong></td><td><strong>58 480</strong></td><td style="color:var(--red)"><strong>+23%</strong></td></tr>
     </table></div>
@@ -254,9 +254,9 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
 <!-- PAGE 4: P&L -->
 <div class="page" id="page-pl">
   <div class="tbl-card">
-    <div class="tbl-hdr"><h3>Compte de Résultat</h3><span>Odoo 18 &#183; Jan&#8211;Mars 2026</span></div>
+    <div class="tbl-hdr"><h3>Compte de R&#233;sultat</h3><span>Odoo 18 &#183; Jan&#8211;Mars 2026</span></div>
     <div class="tbl-wrap"><table>
-      <tr><th>Compte</th><th>Libellé</th><th>Jan</th><th>Fév</th><th>Mar</th><th>Q1</th></tr>
+      <tr><th>Compte</th><th>Libell&#233;</th><th>Jan</th><th>F&#233;v</th><th>Mar</th><th>Q1</th></tr>
       <tr><td><span class="ac">707000</span>Ventes</td><td>Ventes marchandises</td><td>99 634</td><td>102 629</td><td>85 331</td><td>287 594</td></tr>
       <tr class="sub"><td colspan="2"><strong>CA NET</strong></td><td><strong>99 634</strong></td><td><strong>102 629</strong></td><td><strong>85 331</strong></td><td><strong>287 594</strong></td></tr>
       <tr><td><span class="ac">607200</span>COGS</td><td>Achats revendus</td><td style="color:var(--red)">(47 551)</td><td style="color:var(--red)">(49 999)</td><td style="color:var(--red)">(42 141)</td><td style="color:var(--red)">(139 691)</td></tr>
@@ -264,25 +264,25 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
       <tr><td colspan="2" style="color:var(--muted);font-size:11px">&#160;&#160;GP%</td><td style="color:var(--green)">52,3%</td><td style="color:var(--green)">51,3%</td><td style="color:var(--green)">50,6%</td><td style="color:var(--green)">51,4%</td></tr>
       <tr><td><span class="ac">641+645</span>Salaires</td><td>Masse salariale</td><td style="color:var(--red)">(21 210)</td><td style="color:var(--red)">(24 000)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(45 210)</td></tr>
       <tr><td><span class="ac">611</span>S-traitance</td><td>Freelances</td><td style="color:var(--red)">(3 637)</td><td style="color:var(--red)">(4 920)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(8 557)</td></tr>
-      <tr><td><span class="ac">613xxx</span>Loyers</td><td>Immobilier + matériel</td><td style="color:var(--red)">(7 889)</td><td style="color:var(--red)">(8 014)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(15 903)</td></tr>
+      <tr><td><span class="ac">613xxx</span>Loyers</td><td>Immobilier + mat&#233;riel</td><td style="color:var(--red)">(7 889)</td><td style="color:var(--red)">(8 014)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(15 903)</td></tr>
       <tr><td><span class="ac">616</span>Assurances</td><td>AXA, Malakoff</td><td style="color:var(--red)">(870)</td><td style="color:var(--red)">(870)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(1 740)</td></tr>
-      <tr><td><span class="ac">622/623/625</span>Mktg</td><td>Honoraires, pub, déplac.</td><td style="color:var(--red)">(7 608)</td><td style="color:var(--red)">(6 593)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(14 201)</td></tr>
-      <tr><td><span class="ac">626</span>Télécoms</td><td>Orange, Bouygues</td><td style="color:var(--red)">(367)</td><td style="color:var(--red)">(215)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(582)</td></tr>
+      <tr><td><span class="ac">622/623/625</span>Mktg</td><td>Honoraires, pub, d&#233;plac.</td><td style="color:var(--red)">(7 608)</td><td style="color:var(--red)">(6 593)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(14 201)</td></tr>
+      <tr><td><span class="ac">626</span>T&#233;l&#233;coms</td><td>Orange, Bouygues</td><td style="color:var(--red)">(367)</td><td style="color:var(--red)">(215)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(582)</td></tr>
       <tr><td><span class="ac">606/624/628</span>Autres</td><td>Fournitures, UPS, digit.</td><td style="color:var(--red)">(5 936)</td><td style="color:var(--red)">(13 868)</td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)">(19 804)</td></tr>
       <tr class="sub"><td colspan="2"><strong>TOTAL OPEX</strong></td><td style="color:var(--red)"><strong>(47 517)</strong></td><td style="color:var(--red)"><strong>(58 480)</strong></td><td style="color:var(--muted)">&#8212;</td><td style="color:var(--red)"><strong>(105 997)</strong></td></tr>
-      <tr class="tot"><td colspan="2"><strong>RÉSULTAT NET</strong></td><td style="color:var(--green)"><strong>+4 567</strong></td><td style="color:var(--red)"><strong>&#8722;5 850</strong></td><td style="color:var(--muted)">en cours</td><td style="color:var(--yellow)"><strong>+41 906*</strong></td></tr>
+      <tr class="tot"><td colspan="2"><strong>R&#201;SULTAT NET</strong></td><td style="color:var(--green)"><strong>+4 567</strong></td><td style="color:var(--red)"><strong>&#8722;5 850</strong></td><td style="color:var(--muted)">en cours</td><td style="color:var(--yellow)"><strong>+41 906*</strong></td></tr>
     </table></div>
   </div>
-  <p class="note">* Q1 = marge brute &#8364;147 903 &#8722; charges Jan+Fév &#8364;105 997. Mars non encore clôturé.</p>
+  <p class="note">* Q1 = marge brute &#8364;147 903 &#8722; charges Jan+F&#233;v &#8364;105 997. Mars non encore cl&#244;tur&#233;.</p>
 
   <div class="chart-card">
     <div class="chart-title">Cascade P&amp;L &#8212; Janvier</div>
-    <div class="chart-sub">CA &#8594; Marge &#8594; Résultat</div>
+    <div class="chart-sub">CA &#8594; Marge &#8594; R&#233;sultat</div>
     <canvas id="wfJan" height="200"></canvas>
   </div>
   <div class="chart-card">
-    <div class="chart-title">Cascade P&amp;L &#8212; Février</div>
-    <div class="chart-sub">CA &#8594; Marge &#8594; Résultat</div>
+    <div class="chart-title">Cascade P&amp;L &#8212; F&#233;vrier</div>
+    <div class="chart-sub">CA &#8594; Marge &#8594; R&#233;sultat</div>
     <canvas id="wfFev" height="200"></canvas>
   </div>
 </div>
@@ -291,7 +291,7 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
 <div class="page" id="page-ca">
   <div class="cash-grid">
     <div class="cash-card" style="border-color:rgba(232,93,156,.4);grid-column:1/-1">
-      <div class="cash-bank">&#128202; Total Consolidé</div>
+      <div class="cash-bank">&#128202; Total Consolid&#233;</div>
       <div class="cash-amt" style="color:var(--yellow)">&#8364;93 333,74</div>
       <div style="font-size:11px;color:var(--muted);margin-top:4px">~1,7 mois de charges &#183; 3 comptes</div>
       <div class="cash-pct"><div class="cash-fill" style="width:100%;background:var(--yellow)"></div></div>
@@ -299,7 +299,7 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
     <div class="cash-card" style="border-color:rgba(232,93,156,.3)">
       <div class="cash-bank">&#127970; SocGen 512004</div>
       <div class="cash-amt">&#8364;27 474</div>
-      <div style="font-size:10px;color:var(--muted);margin-top:3px">29,4% &#183; Opérationnel</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:3px">29,4% &#183; Op&#233;rationnel</div>
       <div class="cash-pct"><div class="cash-fill" style="width:29.4%;background:var(--pink)"></div></div>
     </div>
     <div class="cash-card" style="border-color:rgba(96,165,250,.3)">
@@ -317,7 +317,7 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
   </div>
 
   <div class="chart-card">
-    <div class="chart-title">Trésorerie par banque</div>
+    <div class="chart-title">Tr&#233;sorerie par banque</div>
     <div class="chart-sub">Soldes au 31/03/2026</div>
     <canvas id="cashDonut" height="220"></canvas>
   </div>
@@ -326,7 +326,7 @@ tr.tot td{background:rgba(232,93,156,.08);font-weight:700;color:var(--pink)}
     <div class="tbl-hdr"><h3>Comptes 512xxx</h3><span>Odoo 18</span></div>
     <div class="tbl-wrap"><table>
       <tr><th>Compte</th><th>Banque</th><th>Solde</th><th>%</th></tr>
-      <tr><td><span class="ac">512004</span>SocGen</td><td>Société Générale</td><td>27 473,88</td><td>29,4%</td></tr>
+      <tr><td><span class="ac">512004</span>SocGen</td><td>Soci&#233;t&#233; G&#233;n&#233;rale</td><td>27 473,88</td><td>29,4%</td></tr>
       <tr><td><span class="ac">512005</span>La Poste</td><td>La Poste</td><td>13 560,02</td><td>14,5%</td></tr>
       <tr><td><span class="ac">512007</span>PayPal</td><td>PayPal</td><td>52 299,84</td><td>56,0%</td></tr>
       <tr class="tot"><td colspan="2"><strong>TOTAL</strong></td><td><strong>93 333,74</strong></td><td><strong>100%</strong></td></tr>
